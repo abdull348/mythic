@@ -1,0 +1,11 @@
+'use client';
+export { default as ProfileTabs } from './profileTab';
+export { default as ProfileInfo } from './profile';
+export { default as SetupAccount } from './setupAccount';
+export { default as WalletTab } from './wallet';
+export { default as Deposit } from './deposit';
+export { default as Withdraw } from './withdraw';
+export { default as Notification } from './notification';
+export { default as TransactionHistory } from './transactionHistory';
+export { default as ExchangeCenter } from './exchangeCenter';
+export * from './tabConfig';

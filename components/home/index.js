@@ -1,0 +1,10 @@
+'use client';
+export { default as Header } from './Navbar';
+export { default as Slider } from './slider';
+export { default as Notification } from './notification/notification';
+export { default as FeatureCardGrid } from './featureCard';
+export { default as WorkLicense } from './workLicense';
+export { default as VipLevelStatement } from './VIPLevelStatement';
+export { default as Platform } from './platform';
+export { default as Collaboration } from './collaboration';
+export { default as Footer } from './footer';
