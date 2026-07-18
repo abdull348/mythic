@@ -1,8 +1,7 @@
 'use client';
 import axios from 'axios';
-import { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { useForm } from 'react-hook-form';
 import { setUser } from '@/lib/redux/userSlice';
 import toast from 'react-hot-toast';
@@ -24,9 +23,7 @@ export default function LoginPage() {
   const [isSendingOtp, setIsSendingOtp] = useState(false);
   const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
-  const router = useRouter();
   const dispatch = useDispatch();
-  const { user, token } = useSelector((state) => state.user);
 
   const {
     register,
@@ -37,12 +34,6 @@ export default function LoginPage() {
   } = useForm();
 
   const watchedPassword = watch('newPassword');
-
-  useEffect(() => {
-    if (user) {
-      router.push('/');
-    }
-  }, [user, router]);
 
   const onSubmitLogin = async (data) => {
     setIsLoading(true);

@@ -8,6 +8,7 @@ import GoogleTranslate from '@/components/shared/GoogleTranslate';
 
 export default function DashboardShell({ children }) {
   const { user, token } = useSelector((state) => state.user);
+  const rehydrated = useSelector((state) => state.user._persist?.rehydrated);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [lang, setLang] = useState('en');
@@ -46,13 +47,13 @@ export default function DashboardShell({ children }) {
 
   // Redirect role "user" or unauthenticated to "/"
   useEffect(() => {
-    if (!isAuthPage) {
+    if (!isAuthPage && rehydrated) {
       const role = user?.role;
       if (!user || !token || !ALLOWED_DASHBOARD_ROLES.includes(role)) {
-        router.push('/');
+        router.replace('/');
       }
     }
-  }, [user, token, pathname]);
+  }, [user, token, pathname, rehydrated]);
 
   // If it's an auth page like login/register, render it plainly
   if (isAuthPage) {
@@ -61,6 +62,12 @@ export default function DashboardShell({ children }) {
         <div className='w-full max-w-lg'>{children}</div>
       </div>
     );
+  }
+
+  // Wait for persisted auth state to load before deciding access, to avoid
+  // briefly bouncing an actually-logged-in admin before rehydration finishes
+  if (!rehydrated) {
+    return null;
   }
 
   // Fallback UI in case someone bypasses redirect temporarily

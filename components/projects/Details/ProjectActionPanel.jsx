@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { ChevronRight } from 'lucide-react';
 import { TimeExtensionModal } from './TimeExtensionModal';
 import { markProjectJoined } from '@/lib/util/client/projectVisibility';
 
 export const ProjectActionPanel = ({ project }) => {
+  const router = useRouter();
   const { user } = useSelector((state) => state.user);
   const [joinStatus, setJoinStatus] = useState('none');
   const [timeLeft, setTimeLeft] = useState(0);
@@ -135,8 +137,13 @@ export const ProjectActionPanel = ({ project }) => {
   }, [joinStatus, timeLeft]);
 
   const handleJoinProject = async () => {
-    if (!user || !project) {
-      toast.error('Missing user or project information');
+    if (!user) {
+      router.push('/signin');
+      return;
+    }
+
+    if (!project) {
+      toast.error('Missing project information');
       return;
     }
 

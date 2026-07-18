@@ -4,8 +4,9 @@ import { useSelector } from 'react-redux';
 import { useParams } from 'next/navigation';
 import Loader from '@/app/loading';
 import GPUDetailsCard from '@/components/GPU/details/GPUDetailCard';
+import RequireAuth from '@/components/shared/RequireAuth';
 
-export default function GPUDetailsPage() {
+function GPUDetailsContent() {
   const { user } = useSelector((state) => state.user);
   const { slug } = useParams();
 
@@ -41,8 +42,8 @@ export default function GPUDetailsPage() {
       }
     };
 
-    if (slug) fetchGpus();
-  }, [slug]);
+    if (slug && user) fetchGpus();
+  }, [slug, user]);
 
   if (loading) {
     return <Loader />;
@@ -60,5 +61,13 @@ export default function GPUDetailsPage() {
     <div>
       <GPUDetailsCard gpu={gpu} allGpus={allGpus} />
     </div>
+  );
+}
+
+export default function GPUDetailsPage() {
+  return (
+    <RequireAuth>
+      <GPUDetailsContent />
+    </RequireAuth>
   );
 }

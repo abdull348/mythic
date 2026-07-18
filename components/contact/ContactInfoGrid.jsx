@@ -6,7 +6,7 @@ export default function ContactInfoGrid() {
     {
       icon: Mail,
       title: 'Email Us',
-      details: ['info@mythicgpu.tech'],
+      details: ['contact@devprimo.com'],
       description: 'Get in touch for support or partnerships',
     },
     {

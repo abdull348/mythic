@@ -9,6 +9,7 @@ import {
   QuestionCard,
   SuccessModal,
 } from '@/components/training';
+import RequireAuth from '@/components/shared/RequireAuth';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 
@@ -200,4 +201,10 @@ const TrainingScreen = () => {
   );
 };
 
-export default TrainingScreen;
+export default function TrainingPage() {
+  return (
+    <RequireAuth>
+      <TrainingScreen />
+    </RequireAuth>
+  );
+}

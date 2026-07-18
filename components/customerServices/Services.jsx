@@ -27,7 +27,7 @@ const Services = () => {
           title='Email Support'
           description='Response within 24 hours'
           actionText='Send Email'
-          actionLink='mailto:support@mythicgpu.org'
+          actionLink='mailto:contact@devprimo.com'
           bgColor='bg-blue-50'
           textColor='text-blue-600'
         />

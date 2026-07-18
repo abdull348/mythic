@@ -35,10 +35,10 @@ const TermsContent = () => (
       <p>For questions about these Terms, please contact us at:</p>
       <p className='mt-1'>
         <a
-          href='mailto:support@mythicgpu.tech'
+          href='mailto:contact@devprimo.com'
           className='text-indigo-600 hover:underline'
         >
-          support@mythicgpu.tech
+          contact@devprimo.com
         </a>
       </p>
     </div>

@@ -49,8 +49,10 @@ const TrainingProgress = () => {
         console.error('Failed to fetch user:', error);
       }
     }
-    fetchUser();
-  }, []);
+    if (user?._id) {
+      fetchUser();
+    }
+  }, [user?._id]);
 
   useEffect(() => {
     async function fetchTrainingStatus() {
